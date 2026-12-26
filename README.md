@@ -28,3 +28,6 @@ Frontend (new terminal):
 - Organizer: temple CRUD, image upload (Multer), timings, darshan categories/prices, services, bookings, revenue stats (MongoDB aggregation)
 - Devotee: browse/search temples, booking with server-side total (5% convenience charge), history, PDF + QR confirmation
 - Admin: stats (aggregation), manage users
+
+## Free Cloud Deployment
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for step-by-step instructions to deploy for free on **Render + MongoDB Atlas** (or **Vercel + Render**).

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import api, { errMsg } from '../api.js';
+import api, { assetUrl, errMsg } from '../api.js';
 import formatTime from '../formatTime.js';
 export default function Temples() {
   const [temples, setTemples] = useState([]);
@@ -38,7 +38,7 @@ export default function Temples() {
           {temples.map((t) => (
             <div className="col-12 col-sm-6 col-lg-4" key={t._id}>
               <div className="card temple-card">
-                {t.image ? <img src={t.image} alt={t.name} /> : <div className="temple-placeholder">{t.name}</div>}
+                {t.image ? <img src={assetUrl(t.image)} alt={t.name} /> : <div className="temple-placeholder">{t.name}</div>}
                 <div className="card-body d-flex flex-column">
                   <h5 className="card-title">{t.name}</h5>
                   <p className="text-muted mb-1">{t.location}</p>

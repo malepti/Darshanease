@@ -2,14 +2,18 @@ import { Router } from 'express';
 import multer from 'multer';
 import path from 'path';
 import fs from 'fs';
+import { fileURLToPath } from 'url';
 import Temple from '../models/Temple.js';
 import Booking from '../models/Booking.js';
 import { protect, allow } from '../middleware/auth.js';
 
 const router = Router();
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const uploadsDir = path.join(__dirname, '..', 'uploads');
+fs.mkdirSync(uploadsDir, { recursive: true });
 
 const storage = multer.diskStorage({
-  destination: 'uploads',
+  destination: uploadsDir,
   filename: (req, file, cb) => cb(null, Date.now() + path.extname(file.originalname)),
 });
 const upload = multer({
@@ -82,7 +86,7 @@ router.delete('/:id', protect, allow('organizer'), async (req, res) => {
   const temple = await Temple.findOneAndDelete({ _id: req.params.id, organizer: req.user.id });
   if (!temple) return res.status(404).json({ message: 'Temple not found' });
   await Booking.deleteMany({ temple: temple._id });
-  if (temple.image) fs.unlink(path.join(process.cwd(), temple.image), () => {});
+  if (temple.image) fs.unlink(path.join(uploadsDir, path.basename(temple.image)), () => {});
   res.json({ message: 'Temple deleted' });
 });
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import api, { errMsg } from '../api.js';
+import api, { assetUrl, errMsg } from '../api.js';
 import { useAuth } from '../AuthContext.jsx';
 import formatTime from '../formatTime.js';
 const RATE = 0.05;
@@ -50,7 +50,7 @@ export default function TempleDetails() {
     <div className="container py-4">
       <div className="row g-4">
         <div className="col-lg-7">
-          {temple.image && <img src={temple.image} alt={temple.name} className="img-fluid rounded mb-3 w-100" style={{ maxHeight: 340, objectFit: 'cover' }} />}
+          {temple.image && <img src={assetUrl(temple.image)} alt={temple.name} className="img-fluid rounded mb-3 w-100" style={{ maxHeight: 340, objectFit: 'cover' }} />}
           <h2>{temple.name}</h2>
           <p className="text-muted">{temple.location} | Open {formatTime(temple.openTime)} to {formatTime(temple.closeTime)}</p>
           <p>{temple.description}</p>
